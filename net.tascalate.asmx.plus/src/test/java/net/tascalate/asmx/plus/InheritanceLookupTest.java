@@ -42,6 +42,8 @@ import java.io.ObjectInput;
 import java.io.ObjectOutput;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
+import java.net.URL;
+import java.util.Enumeration;
 import java.util.LinkedList;
 
 import org.junit.Before;
@@ -182,7 +184,16 @@ public class InheritanceLookupTest {
                 throw new IOException("Unable to find resource " + name);
             }
             return result;
-        }  
+        } 
+
+        public Enumeration<URL> getResources(String name) throws IOException {
+            ClassLoader classLoader = classLoaderRef.get();
+            if (null == classLoader) {
+                throw new IOException("Underlying class loader was evicted from memory, this resource loader is unusable");
+            }
+            return classLoader.getResources(name);
+        }
+ 
     }
  
     

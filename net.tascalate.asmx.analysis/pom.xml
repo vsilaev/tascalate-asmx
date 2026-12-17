@@ -4,7 +4,7 @@
 	<parent>
 		<groupId>net.tascalate</groupId>
 		<artifactId>net.tascalate.asmx.parent</artifactId>
-		<version>9.10.1</version>
+		<version>9.11.1</version>
 		<relativePath>../</relativePath>
 	</parent>
 
